@@ -156,22 +156,14 @@ function createActionContextMenus() {
       });
 
       chrome.contextMenus.create({
-        id: OPEN_SUMMARIZE_PARENT_MENU_ID,
-        title: 'Open+Summarize...',
-        contexts: ['action'],
-      });
-
-      chrome.contextMenus.create({
         id: OPEN_SUMMARIZE_ALL_TABS_MENU_ID,
-        parentId: OPEN_SUMMARIZE_PARENT_MENU_ID,
-        title: 'All tabs in this window',
+        title: 'Summarize All Tabs',
         contexts: ['action'],
       });
 
       chrome.contextMenus.create({
         id: OPEN_SUMMARIZE_SELECTED_TABS_MENU_ID,
-        parentId: OPEN_SUMMARIZE_PARENT_MENU_ID,
-        title: 'Selected tabs in this window',
+        title: 'Summarize All Selected Tabs',
         contexts: ['action'],
       });
     });

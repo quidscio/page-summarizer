@@ -16,9 +16,10 @@ Baseline comparison checked November 30, 2026 after fetching both repositories, 
 - Customize instructions to get the information you want
 - Add persistent custom instructions for all summaries
 - Keep the popup pinned to the top while summary content streams
+- Export completed summaries directly to PDF or Markdown in the default Downloads folder
 - Action icon context menu batch actions:
-  - `Open+Summarize... > All tabs in this window`
-  - `Open+Summarize... > Selected tabs in this window`
+  - `Summarize All Tabs`
+  - `Summarize All Selected Tabs`
 - Safety controls for batch open:
   - Internal browser URLs are skipped (`chrome://`, `edge://`, etc.)
   - Warning confirmation appears for more than 15 tabs
@@ -75,18 +76,27 @@ Go [here](https://chromewebstore.google.com/detail/page-summarizer/mcebcgkikhcji
 - Click "Summarize page"
 - Optional: toggle `Pin view to top while streaming` to prevent auto-scroll while content grows
 
-### Open+Summarize from action icon context menu
+### Summarize tabs from the action icon context menu
 
 - Right click the extension action icon
-- Choose `Open+Summarize...`
-- Pick one:
-  - `All tabs in this window`
-  - `Selected tabs in this window`
+- Choose either top-level command: `Summarize All Tabs` or `Summarize All Selected Tabs`.
 
 Behavior:
 - New summary tabs are inserted immediately after each source tab
 - Unsupported browser-internal URLs are ignored
 - If more than 15 valid tabs are included, a confirmation popup is shown before opening tabs
+
+### Export a summary
+
+The **PDF** and **MD** buttons appear immediately after Copy. They become available once a summary is complete and download directly to Chrome's default Downloads folder without a Save As dialog.
+
+Both formats share the filename `filename_model-reasoning`, with only the extension changing. For example, `Article-title_gpt-6-sol-max.pdf` and `Article-title_gpt-6-sol-max.md`. The base is the source tab's title with Windows-invalid filename characters replaced. Existing files are preserved; Chrome applies its usual duplicate-file suffix when necessary.
+
+Exports include the source URL, model, reasoning effort, and summary. The recorded generation settings are used even if the popup controls or active tab change afterward. These settings are saved with new cached summaries. Older cache entries without recorded reasoning use `unknown` rather than guessing from the current controls.
+
+Markdown preserves the original summary text. PDF generation runs locally using bundled pdfmake and fonts, with selectable text, headings, emphasis, lists, tables, code blocks, links, and page numbers. Raw HTML is treated as text and images are represented by their alt text; no remote image or font requests are made. Font coverage follows bundled Roboto; CJK and emoji output are not qualified. Dependency versions, licenses, integrity, and sources are recorded in [the vendor notes](assets/vendor/README.md).
+
+Validation for 2.1.2: 25 Node tests cover timestamp minutes, matching filenames, Markdown preservation, PDF structure, download options, top-level menus, batch filtering/confirmation, and existing model support. An isolated Chrome smoke test generated a five-page PDF with the actual bundled library under a self-only script policy. All five pages were rendered and visually reviewed. Text extraction checked formatted content and representative accented Latin/Greek characters. Browser checks also verified button order, completed-summary gating, matching PDF/MD names, cached reasoning, and generation metadata after changing controls. Chrome storage and download APIs were mocked for the browser test; live model calls and an installed extension's native download permission flow were not exercised.
 
 ### Summarize selected text
 
@@ -122,7 +132,7 @@ This fork includes the following customizations relative to upstream:
   - Source link
   - Windows-safe `title_source` string output
 - Popup scroll control: `Pin view to top while streaming`
-- New action context submenu for batch `Open+Summarize`
+- Top-level action context commands for summarizing all tabs or all selected tabs
 - Batch safety guardrails (URL filtering + warning threshold at 15 tabs)
 - Added permissions: `tabs` and host permissions `<all_urls>` for reliable multi-tab summarization
 
@@ -162,7 +172,7 @@ Validation for 2.1.1: 14 Node regression tests passed. Isolated headless Chrome 
 Run regression tests with Node.js 22 or later:
 
 ```powershell
-node --experimental-default-type=module --test tests/models.test.mjs tests/requests.test.mjs
+node --experimental-default-type=module --test
 ```
 
 ## OpenAI model cost comparison
@@ -193,7 +203,7 @@ Cost assumptions and integration limits:
 
 ## Development 
 
-The extension name shown at the top of Chrome's extension context menu includes a fixed build timestamp, for example `Page Summarizer Plus (Local) 261130-1459`. The format is `yymmdd-hhss`, using 24-hour hours and seconds in `America/New_York`; minutes are omitted as requested. The same stamp appears in `version_name`. It records when the build was stamped, rather than when the popup was opened.
+The extension name shown at the top of Chrome's extension context menu includes a fixed build timestamp, for example `Page Summarizer Plus (Local) 261130-1459`. The format is `yymmdd-hhmm`, using 24-hour hours and minutes in `America/New_York`. The same stamp appears in `version_name`. It records when the build was stamped, rather than when the popup was opened. Version 2.1.2 corrects the hours-and-seconds format used in 2.1.1.
 
 For local unpacked builds, stamp the manifest after changing the code, then reload the extension:
 

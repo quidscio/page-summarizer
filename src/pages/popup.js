@@ -1,7 +1,13 @@
 import { getModelLabel, getReasoningEffort, configureReasoningSelect } from '../models.js';
+import { downloadSummary } from '../summary_export.js';
 
 document.addEventListener('DOMContentLoaded', async function () {
   const defaultModel = 'gpt-4o-mini';
+  let lastMessage = null;
+  let summaryInfo = { title: 'Page summary', url: '', model: 'unknown', reasoning: 'unknown' };
+  let exportReady = false;
+  let exporting = false;
+  let working = false;
 
   const query = new URLSearchParams(window.location.search);
   const shouldAutoSummarize = query.get('autoSummarize') === '1';
@@ -74,6 +80,8 @@ document.addEventListener('DOMContentLoaded', async function () {
   // Copy summary to clipboard
   //----------------------------------------------------------------------------
   const copySummaryButton = document.getElementById('copySummary');
+  const exportPdfButton = document.getElementById('exportPdf');
+  const exportMarkdownButton = document.getElementById('exportMarkdown');
 
   function enableCopyButton() {
     copySummaryButton.classList.remove('btn-outline-secondary');
@@ -93,15 +101,37 @@ document.addEventListener('DOMContentLoaded', async function () {
     } else {
       disableCopyButton();
     }
+    updateExportButtons();
   }, 500);
+
+  function updateExportButtons() {
+    exportPdfButton.disabled = !exportReady || working || exporting;
+    exportMarkdownButton.disabled = !exportReady || working || exporting;
+  }
+
+  async function exportCurrentSummary(format) {
+    if (!exportReady || working || exporting) return;
+    const summary = { ...summaryInfo, summary: lastMessage };
+    exporting = true;
+    updateExportButtons();
+    try {
+      await downloadSummary(summary, format);
+    } catch {
+      reportError('Unable to export the summary. Please try again.');
+    } finally {
+      exporting = false;
+      updateExportButtons();
+    }
+  }
+
+  exportPdfButton.addEventListener('click', () => exportCurrentSummary('pdf'));
+  exportMarkdownButton.addEventListener('click', () => exportCurrentSummary('md'));
 
   copySummaryButton.addEventListener('click', async () => {
     if (lastMessage) {
-      const tabs = await chrome.tabs.query({ active: true, currentWindow: true });
-      const urlOfPage = tabs[0].url;
-      const formattedText = `Summary of ${urlOfPage}:\n\n${lastMessage}`;
-
       try {
+        const urlOfPage = summaryInfo.url || await getOriginalTabUrl();
+        const formattedText = `Summary of ${urlOfPage}:\n\n${lastMessage}`;
         await navigator.clipboard.writeText(formattedText);
       } catch (err) {
         console.error('Failed to copy text: ', err);
@@ -172,7 +202,6 @@ document.addEventListener('DOMContentLoaded', async function () {
   //----------------------------------------------------------------------------
   // Message listener
   //----------------------------------------------------------------------------
-  let lastMessage = null;
 
   async function onMessage(msg) {
     if (msg == null) {
@@ -186,14 +215,18 @@ document.addEventListener('DOMContentLoaded', async function () {
         break;
 
       case 'GPT_DONE':
-        const model = getModel();
-        setSummary(lastMessage, model);
+        lastMessage = msg.summary ?? lastMessage;
+        setSummary(lastMessage, summaryInfo.model);
         working = false;
+        exportReady = Boolean(lastMessage);
+        updateExportButtons();
         break;
 
       case 'GPT_ERROR':
         reportError(msg.error);
         working = false;
+        exportReady = false;
+        updateExportButtons();
         break;
 
       default:
@@ -261,8 +294,8 @@ document.addEventListener('DOMContentLoaded', async function () {
   //----------------------------------------------------------------------------
   // Extracting text from anything supported
   //----------------------------------------------------------------------------
-  async function getReferenceText() {
-    const url = await getOriginalTabUrl();
+  async function getReferenceText(sourceUrl) {
+    const url = sourceUrl || await getOriginalTabUrl();
 
     if (isPDF(url)) {
       return extractTextFromPDF(url);
@@ -541,7 +574,9 @@ document.addEventListener('DOMContentLoaded', async function () {
     let url;
 
     try {
-      url = await getOriginalTabUrl();
+      const tab = await chrome.tabs.get(tabId);
+      url = tab.url;
+      summaryInfo.title = tab.title || 'Page summary';
     } catch (error) {
       reportError(error.message || error);
       return null;
@@ -554,11 +589,11 @@ document.addEventListener('DOMContentLoaded', async function () {
 
       // Check if the result is a string (old format) or an object (new format)
       if (typeof result === 'string') {
-        return { summary: result, model: config.model }; // Convert to new format for consistency
+        return { summary: result, model: config.model, url, title: summaryInfo.title }; // Legacy cache
       }
 
       // It's already in the new format (object with model and summary)
-      return result;
+      return { ...result, url, title: result.title || summaryInfo.title };
     } else {
       return null;
     }
@@ -568,7 +603,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     let url;
 
     try {
-      url = await getOriginalTabUrl();
+      url = summaryInfo.url || await getOriginalTabUrl();
     } catch (error) {
       return;
     }
@@ -576,7 +611,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     const config = await chrome.storage.local.get('results');
 
     let results = config.results || {};
-    results[url] = { model: model, summary: summary };
+    results[url] = { model: model, summary: summary, title: summaryInfo.title, reasoning: summaryInfo.reasoning };
     chrome.storage.local.set({ results: results });
   }
 
@@ -606,26 +641,22 @@ document.addEventListener('DOMContentLoaded', async function () {
 
   async function requestNewSummary() {
     const model = getModel();
-    const content = await getReferenceText()
-      .then((text) => {
-        postMessage({
-          action: 'SUMMARIZE',
-          instructions: instructions.value,
-          model: model,
-          reasoning: getSelectedReasoningEffort(),
-          profile: currentProfile,
-          content: text,
-        });
-      })
-      .catch((error) => {
-        reportError(error);
-        clearSummary();
-        working = false;
+    const reasoning = getSelectedReasoningEffort();
+    try {
+      const tab = await chrome.tabs.get(tabId);
+      const content = await getReferenceText(tab.url);
+      summaryInfo = { title: tab.title || 'Page summary', url: tab.url, model, reasoning: reasoning || 'default' };
+      postMessage({
+        action: 'SUMMARIZE', instructions: instructions.value, model, reasoning,
+        profile: currentProfile, content,
       });
+    } catch (error) {
+      reportError(error.message || error);
+      clearSummary();
+      working = false;
+      updateExportButtons();
+    }
   }
-
-  // Flag to prevent multiple clicks
-  let working = false;
 
   function startSummary() {
     if (!canSummarize) {
@@ -638,6 +669,9 @@ document.addEventListener('DOMContentLoaded', async function () {
     }
 
     working = true;
+    exportReady = false;
+    lastMessage = null;
+    updateExportButtons();
     if (pinToTop) {
       requestAnimationFrame(() => {
         window.scrollTo(0, 0);
@@ -655,6 +689,9 @@ document.addEventListener('DOMContentLoaded', async function () {
       updateSummary(marked.marked(result.summary));
 
       lastMessage = result.summary;
+      summaryInfo = { title: result.title, url: result.url, model: result.model || 'unknown', reasoning: result.reasoning || 'unknown' };
+      exportReady = Boolean(lastMessage);
+      updateExportButtons();
 
       // When restoring a summary, force the page to scroll to the top
       requestAnimationFrame(() => {

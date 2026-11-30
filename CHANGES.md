@@ -1,3 +1,9 @@
+# 2.1.2 (Local)
+- Correct build stamps to yymmdd-hhmm with hours and minutes
+- Add PDF and MD downloads after Copy with matching title_model-reasoning filenames
+- Preserve generation settings with cached summaries for accurate export metadata
+- Move both batch summary commands to the top-level extension right-click menu
+
 # 2.1.1 (Local)
 - Append a compact build timestamp to the extension menu name and displayed version
 - Support API-discovered GPT-6.0/6.1/6.2 Luna, Terra, and Sol IDs while retaining GPT-5.2 and existing models
