@@ -142,6 +142,8 @@ This fork includes the following customizations relative to upstream:
 
 ## Model support and reasoning
 
+The [November 30 summary comparison](docs/summary-comparison-2026-11-30.md) identifies fragments in all six supplied exports and name corruption in several, including GPT-5.2. A deterministic reproduction confirms that the shared stream reader can discard content when an SSE event spans reads. Repair stream handling and repeat the comparison before drawing model-quality conclusions.
+
 Local version 2.1.1 retains GPT-5.2 and existing model choices, and accepts API-discovered Luna, Terra, and Sol IDs for GPT-6.0, GPT-6.1, and GPT-6.2. OpenAI uses `gpt-6-...` for the original generation, without `.0`. The extension labels those choices as GPT-6.0 while sending the original API IDs.
 
 Availability checked November 30, 2026 against the [OpenAI model catalog](https://developers.openai.com/api/docs/models):
