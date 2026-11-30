@@ -1,3 +1,8 @@
+# 2.1.5 (Local)
+- Copy and export identical chat context with original page text, summary, and generation settings
+- Offer Open ChatGPT after copying and save context Markdown to Downloads
+- Preserve page snapshots with completed summaries and retain legacy cache compatibility
+
 # 2.1.4 (Local)
 - Preserve split SSE events and multibyte UTF-8 characters while streaming
 - Report malformed or interrupted streams as errors instead of completed summaries

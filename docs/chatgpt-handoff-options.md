@@ -1,6 +1,8 @@
 # Follow-up chat options
 
-Reviewed November 30, 2026. This is a design assessment; no handoff feature has been implemented.
+Reviewed November 30, 2026. The design assessment below is preserved as research history.
+
+Implementation follow-up, local version 2.1.5: Copy Chat Context and Export Chat Context to MD now use one shared Markdown formatter. Completed summaries save their original page text, prompt, capture time, and generation settings. A successful copy offers an Open ChatGPT link; it does not open or submit a chat automatically. Legacy summaries without source text require regeneration for context sharing. See the [current usage documentation](../README.md#follow-up-in-chatgpt). The alternatives and verification limits below describe the original assessment.
 
 ## Recommendation
 

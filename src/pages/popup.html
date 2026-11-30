@@ -59,6 +59,8 @@
       <button id="copySummary" class="btn btn-outline-primary btn-sm" disabled title="Copy summary">&#x1F4CB;</button>
       <button id="exportPdf" class="btn btn-outline-primary btn-sm" disabled title="Export PDF to Downloads">PDF</button>
       <button id="exportMarkdown" class="btn btn-outline-primary btn-sm" disabled title="Export Markdown to Downloads">MD</button>
+      <button id="copyChatContext" class="btn btn-outline-primary btn-sm" disabled>Copy Chat Context</button>
+      <button id="exportChatContext" class="btn btn-outline-primary btn-sm" disabled title="Export chat context Markdown to Downloads">Export Chat Context to MD</button>
       <button id="options" class="btn btn-outline-primary btn-sm" title="Settings">&#x2699;</button>
     </div>
 
@@ -68,6 +70,10 @@
     </div>
 
     <div id="errors"></div>
+    <div class="small mb-2" role="status" aria-live="polite">
+      <span id="chatContextStatus"></span>
+      <a id="openChatGPT" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" hidden>Open ChatGPT</a>
+    </div>
 
     <div id="summaryCard" class="card mb-3 text-bg-light visually-hidden">
       <div class="card-body">

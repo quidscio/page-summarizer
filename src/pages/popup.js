@@ -1,5 +1,6 @@
 import { getModelLabel, getReasoningEffort, configureReasoningSelect } from '../models.js';
-import { downloadSummary } from '../summary_export.js';
+import { downloadSummary, copyChatContext, downloadChatContext, hasChatContext, logExport } from '../summary_export.js';
+import { loadSummaryRecord, saveSummaryRecord } from '../summary_store.js';
 
 document.addEventListener('DOMContentLoaded', async function () {
   const defaultModel = 'gpt-4o-mini';
@@ -82,6 +83,10 @@ document.addEventListener('DOMContentLoaded', async function () {
   const copySummaryButton = document.getElementById('copySummary');
   const exportPdfButton = document.getElementById('exportPdf');
   const exportMarkdownButton = document.getElementById('exportMarkdown');
+  const copyChatContextButton = document.getElementById('copyChatContext');
+  const exportChatContextButton = document.getElementById('exportChatContext');
+  const chatContextStatus = document.getElementById('chatContextStatus');
+  const openChatGPT = document.getElementById('openChatGPT');
 
   function enableCopyButton() {
     copySummaryButton.classList.remove('btn-outline-secondary');
@@ -107,7 +112,43 @@ document.addEventListener('DOMContentLoaded', async function () {
   function updateExportButtons() {
     exportPdfButton.disabled = !exportReady || working || exporting;
     exportMarkdownButton.disabled = !exportReady || working || exporting;
+    const missingSource = !hasChatContext(summaryInfo);
+    copyChatContextButton.disabled = !exportReady || working || exporting || missingSource;
+    exportChatContextButton.disabled = copyChatContextButton.disabled;
+    if (exportReady && missingSource) {
+      chatContextStatus.textContent = 'Summarize this page again to capture chat context.';
+      openChatGPT.hidden = true;
+    }
   }
+
+  async function shareChatContext(destination) {
+    if (!exportReady || working || exporting || !hasChatContext(summaryInfo)) return;
+    const summary = { ...summaryInfo, summary: lastMessage };
+    exporting = true;
+    chatContextStatus.textContent = '';
+    openChatGPT.hidden = true;
+    updateExportButtons();
+    try {
+      if (destination === 'clipboard') {
+        await copyChatContext(summary);
+        chatContextStatus.textContent = 'Chat context copied. ';
+        openChatGPT.hidden = false;
+      } else {
+        await downloadChatContext(summary);
+        chatContextStatus.textContent = 'Chat context download started.';
+      }
+    } catch {
+      reportError(destination === 'clipboard'
+        ? 'Unable to copy chat context. Please try again.'
+        : 'Unable to export chat context. Please try again.');
+    } finally {
+      exporting = false;
+      updateExportButtons();
+    }
+  }
+
+  copyChatContextButton.addEventListener('click', () => shareChatContext('clipboard'));
+  exportChatContextButton.addEventListener('click', () => shareChatContext('md'));
 
   async function exportCurrentSummary(format) {
     if (!exportReady || working || exporting) return;
@@ -216,7 +257,14 @@ document.addEventListener('DOMContentLoaded', async function () {
 
       case 'GPT_DONE':
         lastMessage = msg.summary ?? lastMessage;
-        setSummary(lastMessage, summaryInfo.model);
+        try {
+          logExport('..', 'summary.save', 'Saving summary and original page text');
+          await saveSummaryRecord({ ...summaryInfo, summary: lastMessage });
+          logExport('..', 'summary.save', 'Summary and original page text saved');
+        } catch (error) {
+          logExport('**', 'summary.save', `Save failed: ${error.message || error}`);
+          reportError('Summary is ready, but could not be saved. Copy or export chat context before closing this popup.');
+        }
         working = false;
         exportReady = Boolean(lastMessage);
         updateExportButtons();
@@ -582,37 +630,7 @@ document.addEventListener('DOMContentLoaded', async function () {
       return null;
     }
 
-    const config = await chrome.storage.local.get('results');
-
-    if (config.results && config.results[url] && config.results[url].summary) {
-      const result = config.results[url];
-
-      // Check if the result is a string (old format) or an object (new format)
-      if (typeof result === 'string') {
-        return { summary: result, model: config.model, url, title: summaryInfo.title }; // Legacy cache
-      }
-
-      // It's already in the new format (object with model and summary)
-      return { ...result, url, title: result.title || summaryInfo.title };
-    } else {
-      return null;
-    }
-  }
-
-  async function setSummary(summary, model) {
-    let url;
-
-    try {
-      url = summaryInfo.url || await getOriginalTabUrl();
-    } catch (error) {
-      return;
-    }
-
-    const config = await chrome.storage.local.get('results');
-
-    let results = config.results || {};
-    results[url] = { model: model, summary: summary, title: summaryInfo.title, reasoning: summaryInfo.reasoning };
-    chrome.storage.local.set({ results: results });
+    return loadSummaryRecord(url, summaryInfo.title);
   }
 
   function updateSummary(message) {
@@ -642,13 +660,22 @@ document.addEventListener('DOMContentLoaded', async function () {
   async function requestNewSummary() {
     const model = getModel();
     const reasoning = getSelectedReasoningEffort();
+    let prompt = instructions.value;
+    const profile = currentProfile;
     try {
+      if (!prompt) {
+        const key = `profile__${profile}`;
+        const saved = await chrome.storage.sync.get(key);
+        prompt = (saved[key]?.customPrompts || []).join('\n');
+      }
       const tab = await chrome.tabs.get(tabId);
       const content = await getReferenceText(tab.url);
-      summaryInfo = { title: tab.title || 'Page summary', url: tab.url, model, reasoning: reasoning || 'default' };
+      summaryInfo = {
+        title: tab.title || 'Page summary', url: tab.url, model, reasoning: reasoning || 'default',
+        sourceText: content, instructions: prompt, capturedAt: new Date().toISOString(),
+      };
       postMessage({
-        action: 'SUMMARIZE', instructions: instructions.value, model, reasoning,
-        profile: currentProfile, content,
+        action: 'SUMMARIZE', instructions: prompt, model, reasoning, profile, content,
       });
     } catch (error) {
       reportError(error.message || error);
@@ -668,9 +695,12 @@ document.addEventListener('DOMContentLoaded', async function () {
       return;
     }
 
+    if (exporting) return;
     working = true;
     exportReady = false;
     lastMessage = null;
+    chatContextStatus.textContent = '';
+    openChatGPT.hidden = true;
     updateExportButtons();
     if (pinToTop) {
       requestAnimationFrame(() => {
@@ -684,12 +714,12 @@ document.addEventListener('DOMContentLoaded', async function () {
   // Restore the last page summary when the popup is opened
   restoreSummary().then((result) => {
     if (result != null) {
-      setModel(result.model);
+      setModel(result.model || defaultModel, result.reasoning);
 
       updateSummary(marked.marked(result.summary));
 
       lastMessage = result.summary;
-      summaryInfo = { title: result.title, url: result.url, model: result.model || 'unknown', reasoning: result.reasoning || 'unknown' };
+      summaryInfo = { ...result, model: result.model || 'unknown', reasoning: result.reasoning || 'unknown' };
       exportReady = Boolean(lastMessage);
       updateExportButtons();
 
@@ -700,7 +730,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     } else if (shouldAutoSummarize && canSummarize) {
       startSummary();
     }
-  });
+  }).catch(() => reportError('Unable to restore the saved summary. You can summarize this page again.'));
 
   modelDropdown.addEventListener('change', async () => {
     const model = getModel();

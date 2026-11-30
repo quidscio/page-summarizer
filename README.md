@@ -21,6 +21,7 @@ The [consolidated nine-run comparison](docs/summary-comparison-2026-11-30-expand
 - Add persistent custom instructions for all summaries
 - Keep the popup pinned to the top while summary content streams
 - Export completed summaries directly to PDF or Markdown in the default Downloads folder
+- Copy or export chat context containing the original page text and summary, with an Open ChatGPT link after copying
 - Action icon context menu batch actions:
   - `Summarize All Tabs`
   - `Summarize All Selected Tabs`
@@ -143,6 +144,18 @@ This fork includes the following customizations relative to upstream:
 - Top-level action context commands for summarizing all tabs or all selected tabs
 - Batch safety guardrails (URL filtering + warning threshold at 15 tabs)
 - Added permissions: `tabs` and host permissions `<all_urls>` for reliable multi-tab summarization
+
+## Follow up in ChatGPT
+
+After the PDF and MD buttons, **Copy Chat Context** and **Export Chat Context to MD** produce the same Markdown document. It contains the title, URL, model, reasoning setting, capture time, original page text, completed summary, recorded summary prompt, and follow-up instructions.
+
+Copying shows **Chat context copied. Open ChatGPT**. The link opens a new ChatGPT tab; paste the context and add your question. The extension does not send a message automatically. The export button saves the identical text to the default Downloads folder as `title-chat-context_model-reasoning.md`, using the existing filerenamer rules and avoiding overwrites.
+
+New completed summaries retain the exact page text submitted for summarization, even if the page later changes. Context is restored with the saved summary. Older summaries remain readable and exportable, but their context buttons stay disabled until the page is summarized again. They are not paired with newly fetched text that might differ from the original.
+
+Summary records are stored locally per URL so concurrent summaries of different pages do not overwrite each other's records. No existing results are automatically deleted. If local storage is full or saving fails, the popup reports the failure and allows copying or exporting the current context before closing. The latest completed summary replaces the saved record for that URL.
+
+Validation: 10 new automated tests cover identical clipboard/file content, Unicode and code fences, filename rules, per-page persistence, legacy records, popup restoration, changed or closed source tabs, and storage/clipboard/download failures. They exercise the actual popup handlers with mocked Chrome/DOM APIs. Browser smoke testing and live model calls were not performed for this change.
 
 ## Model support and reasoning
 

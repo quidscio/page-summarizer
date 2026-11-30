@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Page Summarizer Plus (Local) 261130-1332",
-  "version": "2.1.4",
-  "version_name": "Local custom 2.1.4 261130-1332",
+  "name": "Page Summarizer Plus (Local) 261130-1513",
+  "version": "2.1.5",
+  "version_name": "Local custom 2.1.5 261130-1513",
   "description": "Summarize web pages using OpenAI API",
   "permissions": [
     "activeTab",
