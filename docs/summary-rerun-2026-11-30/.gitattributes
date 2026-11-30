@@ -1,0 +1,5 @@
+# Preserve the exact bytes identified by the run manifest.
+source.txt -text
+*.sse -text
+Stop-*.md -text
+manifest.json -text

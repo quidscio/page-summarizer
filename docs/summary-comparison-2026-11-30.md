@@ -108,6 +108,8 @@ The reproduction above remains as historical evidence and now returns identical,
 
 ## Input fingerprints
 
+Follow-up: the [live rerun with the user's ASD STE100 prompt](summary-rerun-2026-11-30-ste100/Comparison-Stop-hitting-yourself-STE100-261130-1339.md) found no corrupted names or broken sentences in the five newer configurations. All six outputs exactly matched their raw API text. GPT-5.2 had one minor list wording issue. The follow-up records input differences and the unknown original GPT-5.2 reasoning setting.
+
 Common source folder: `C:/Users/rmhin/Downloads`. Each filename begins with the source article's title and ends with the suffix below. SHA-256 identifies the exact supplied artifact.
 
 | Filename suffix | SHA-256 |
