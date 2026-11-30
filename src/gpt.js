@@ -1,4 +1,7 @@
 import { debug } from './util.js';
+import { getReasoningEffort } from './models.js';
+
+export { wantModel, isReasoningModel } from './models.js';
 
 const ENDPOINT = 'https://api.openai.com/v1/chat/completions';
 const DATA_MARKER = 'data: ';
@@ -169,8 +172,10 @@ export async function fetchAndStream(port, messages, options = {}) {
       stream: true,
     };
 
-    if (isReasoningModel(payload.model)) {
-      payload.reasoning_effort = profile.reasoning;
+    const preferredReasoning = options.reasoning ?? (payload.model === profile.model ? profile.reasoning : null);
+    const reasoning = getReasoningEffort(payload.model, preferredReasoning);
+    if (reasoning !== null) {
+      payload.reasoning_effort = reasoning;
     }
 
     debug('PAYLOAD', payload);
@@ -213,21 +218,8 @@ export async function fetchAndStream(port, messages, options = {}) {
     }
   } catch (error) {
     console.error(error);
+    if (connected) {
+      gptError(port, error.message || String(error));
+    }
   }
-}
-
-//------------------------------------------------------------------------------
-// Filters the list of OpenAI models to only those that are useful for our
-// purposes.
-//------------------------------------------------------------------------------
-export function wantModel(model) {
-  return [/^o\d-mini$/, /^gpt-\d(\.\d)?o(-mini)?$/, /^gpt-5(\.\d+)?$/].some((re) => re.test(model));
-}
-
-//------------------------------------------------------------------------------
-// Returns true if the model is a reasoning model. This is used to determine
-// if we need to send the reasoning effort parameter in the request.
-// ------------------------------------------------------------------------------
-export function isReasoningModel(model) {
-  return /o\d-mini/.test(model);
 }

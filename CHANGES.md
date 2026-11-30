@@ -1,3 +1,10 @@
+# 2.1.1 (Local)
+- Append a compact build timestamp to the extension menu name and displayed version
+- Support API-discovered GPT-6.0/6.1/6.2 Luna, Terra, and Sol IDs while retaining GPT-5.2 and existing models
+- Show documented reasoning efforts per model, including None, Extra high, and Maximum where supported
+- Send popup reasoning overrides to the API and preserve saved profile settings
+- Default new reasoning selections to None or Low for GPT models and keep legacy o-series defaults
+
 # 2.0.8
 - Add support for newer reasoning models
 - Fix bugs related to selection of reasoning effort in popup and config

@@ -1,6 +1,6 @@
 import { fetchAndStream } from './gpt.js';
 
-export async function fetchAndStreamSummary(port, content, instructions, model, profile) {
+export async function fetchAndStreamSummary(port, content, instructions, model, profile, reasoning) {
   const { profiles, defaultProfile } = await chrome.storage.sync.get(['profiles', 'defaultProfile']);
 
   if (!profile) {
@@ -9,6 +9,7 @@ export async function fetchAndStreamSummary(port, content, instructions, model, 
 
   const profileKey = `profile__${profile}`;
   const profileData = await chrome.storage.sync.get(profileKey);
+  model = model || profileData[profileKey].model;
 
   if (!instructions) {
     instructions = profileData[profileKey].customPrompts.join('\n');
@@ -31,7 +32,7 @@ export async function fetchAndStreamSummary(port, content, instructions, model, 
     },
   ];
 
-  return fetchAndStream(port, messages, { model: model, profile: profile });
+  return fetchAndStream(port, messages, { model: model, profile: profile, reasoning: reasoning });
 }
 
 export function connectPageSummarizer() {
@@ -39,8 +40,8 @@ export function connectPageSummarizer() {
     if (port.name == 'summarize') {
       port.onMessage.addListener((msg) => {
         if (msg.action == 'SUMMARIZE') {
-          const { content, instructions, model, profile } = msg;
-          fetchAndStreamSummary(port, content, instructions, model, profile);
+          const { content, instructions, model, profile, reasoning } = msg;
+          fetchAndStreamSummary(port, content, instructions, model, profile, reasoning);
         }
       });
     }

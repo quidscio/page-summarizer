@@ -1,8 +1,7 @@
-import { isReasoningModel } from '../gpt.js';
+import { getModelLabel, getReasoningEffort, configureReasoningSelect } from '../models.js';
 
 document.addEventListener('DOMContentLoaded', async function () {
   const defaultModel = 'gpt-4o-mini';
-  const defaultReasoning = 'high';
 
   const query = new URLSearchParams(window.location.search);
   const shouldAutoSummarize = query.get('autoSummarize') === '1';
@@ -334,41 +333,32 @@ document.addEventListener('DOMContentLoaded', async function () {
   //----------------------------------------------------------------------------
   // powers the reasoning dropdown
   //----------------------------------------------------------------------------
-  async function setReasoningEffort(model, reasoning = null) {
-    if (!isReasoningModel(model)) {
-      reasoningDropdown.value = '';
-      reasoningDropdown.disabled = true;
-    } else {
-      reasoningDropdown.disabled = false;
-
-      if (currentProfile) {
-        const key = `profile__${currentProfile}`;
-        const data = await chrome.storage.sync.get(key);
-        const profile = data[key];
-        reasoningDropdown.value = profile.reasoning || defaultReasoning;
-      } else {
-        reasoningDropdown.value = defaultReasoning;
-      }
-    }
+  function setReasoningEffort(model, reasoning) {
+    configureReasoningSelect(reasoningDropdown, model, reasoning);
   }
 
-  function getReasoningEffort() {
-    return reasoningDropdown ? reasoningDropdown.value : defaultReasoning;
+  function getSelectedReasoningEffort() {
+    return getReasoningEffort(getModel(), reasoningDropdown.value);
   }
 
   //----------------------------------------------------------------------------
   // powers the model dropdown
   //----------------------------------------------------------------------------
-  async function setModel(model = null) {
+  async function setModel(model = null, reasoning) {
     if (model == null) {
       const profileKey = `profile__${currentProfile}`;
       const profileData = await chrome.storage.sync.get(profileKey);
-      modelDropdown.value = profileData[profileKey].model;
-      setReasoningEffort(profileData[profileKey].model, profileData[profileKey].reasoning);
-    } else {
-      modelDropdown.value = model;
-      setReasoningEffort(model, null);
+      model = profileData[profileKey].model;
+      reasoning = profileData[profileKey].reasoning;
     }
+    if (![...modelDropdown.options].some((option) => option.value === model)) {
+      modelDropdown.add(new Option(getModelLabel(model), model));
+    }
+    if (modelDropdown.value === model && reasoning === undefined) {
+      reasoning = reasoningDropdown.value;
+    }
+    modelDropdown.value = model;
+    setReasoningEffort(model, reasoning);
   }
 
   function getModel() {
@@ -385,7 +375,7 @@ document.addEventListener('DOMContentLoaded', async function () {
 
     // Populate the models dropdown
     models.forEach((modelName) => {
-      const option = new Option(modelName, modelName);
+      const option = new Option(getModelLabel(modelName), modelName);
       modelDropdown.add(option);
     });
   }
@@ -422,7 +412,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     // Clear existing buttons
     profileContainer.innerHTML = '';
 
-    sortedProfiles.forEach(async (profileName) => {
+    sortedProfiles.forEach((profileName) => {
       const button = document.createElement('button');
       button.className = 'profile-button btn btn-sm btn-outline-secondary text-nowrap';
       button.textContent = profileName;
@@ -433,12 +423,6 @@ document.addEventListener('DOMContentLoaded', async function () {
       });
 
       profileContainer.appendChild(button);
-
-      if (profileName === lastUsedProfile) {
-        const profileKey = `profile__${profileName}`;
-        const profileData = await chrome.storage.sync.get(profileKey);
-        setModel(profileData[profileKey].model);
-      }
     });
 
     // Automatically select a profile if necessary
@@ -473,7 +457,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     if (profileData[profileKey]) {
       const selectedProfile = profileData[profileKey];
 
-      setModel(selectedProfile.model);
+      await setModel(selectedProfile.model, selectedProfile.reasoning);
 
       // Update "custom instructions" textarea with the profile's custom prompts
       instructions.value = selectedProfile.customPrompts.join('\n');
@@ -628,6 +612,7 @@ document.addEventListener('DOMContentLoaded', async function () {
           action: 'SUMMARIZE',
           instructions: instructions.value,
           model: model,
+          reasoning: getSelectedReasoningEffort(),
           profile: currentProfile,
           content: text,
         });
@@ -682,7 +667,7 @@ document.addEventListener('DOMContentLoaded', async function () {
 
   modelDropdown.addEventListener('change', async () => {
     const model = getModel();
-    setReasoningEffort(model);
+    setReasoningEffort(model, reasoningDropdown.value);
   });
 
   await loadScrollPreference();

@@ -1,8 +1,7 @@
-import { wantModel, isReasoningModel } from '../gpt.js';
+import { wantModel, getModelLabel, getReasoningEffort, configureReasoningSelect } from '../models.js';
 
 document.addEventListener('DOMContentLoaded', async () => {
   const defaultModel = 'gpt-4o-mini';
-  const defaultReasoning = 'high';
 
   const maxPromptBytes = 8192;
   const customPromptsCounter = document.getElementById('customPromptsCounter');
@@ -30,21 +29,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   let config;
   let currentProfile;
 
-  function toggleReasoningOptions() {
-    const model = modelSelect.value;
-
-    if (!isReasoningModel(model)) {
-      reasoningSelect.value = '';
-      reasoningSelect.disabled = true;
-    } else {
-      reasoningSelect.disabled = false;
-      if (currentProfile && config.profiles.includes(currentProfile)) {
-        const data = config[`profile__${currentProfile}`];
-        reasoningSelect.value = data.reasoning || defaultReasoning;
-      } else {
-        reasoningSelect.value = defaultReasoning;
-      }
-    }
+  function toggleReasoningOptions(preferred = reasoningSelect.value) {
+    configureReasoningSelect(reasoningSelect, modelSelect.value, preferred);
   }
 
   function updateCustomPromptsCounter() {
@@ -112,7 +98,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const customPrompts = document.getElementById('customPrompts').value.split('\n');
     const isDefault = document.getElementById('default').checked;
     const model = modelSelect.value.trim();
-    const reasoning = isReasoningModel(model) ? reasoningSelect.value.trim() : null;
+    const reasoning = getReasoningEffort(model, reasoningSelect.value);
 
     // Basic validations
     if (apiKey == '') {
@@ -233,7 +219,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       'skipPopupOnActionClick',
       ...profileKeys,
     ]);
-    console.log('Config', config);
 
     if (config.profiles === undefined) {
       config.profiles = ['default'];
@@ -279,8 +264,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     modelSelect.innerHTML = '';
 
     // Populate the models dropdown
-    models.forEach((modelName) => {
-      const option = new Option(modelName, modelName);
+    const profileModels = config.profiles.map((name) => config[`profile__${name}`]?.model).filter(Boolean);
+    [...new Set([...models, ...profileModels])].forEach((modelName) => {
+      const option = new Option(getModelLabel(modelName), modelName);
       modelSelect.add(option);
     });
   }
@@ -349,11 +335,12 @@ document.addEventListener('DOMContentLoaded', async () => {
       showSuccess('Available models have been refreshed.');
 
       // Restore the previously selected model... if it still exists.
-      if (models.includes(currentModel)) {
+      if ([...modelSelect.options].some((option) => option.value === currentModel)) {
         modelSelect.value = currentModel;
       } else {
-        modelSelect.value = defaultModel;
+        modelSelect.value = models.includes(defaultModel) ? defaultModel : models[0];
       }
+      toggleReasoningOptions();
     } catch (error) {
       showError(`Failed to refresh models: ${error.message}`);
     } finally {
@@ -379,12 +366,11 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       name.value = profile;
       modelSelect.value = data.model || defaultModel;
-      reasoningSelect.value = data.reasoning || '';
       customPrompts.value = data.customPrompts.join('\n') || '';
       isDefault.checked = profile === config.defaultProfile;
 
       // Update the model select and reasoning select based on the current model
-      toggleReasoningOptions();
+      toggleReasoningOptions(data.reasoning);
 
       // Update the byte counter after setting the prompt value
       updateCustomPromptsCounter();

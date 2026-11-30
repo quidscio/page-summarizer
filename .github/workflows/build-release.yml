@@ -45,7 +45,8 @@ jobs:
     - name: Build Chrome Extension
       if: env.VERSION_CHANGED == 'true'
       run: |
-        zip -r chrome-extension-${VERSION}.zip . -x "*.git*" "docs*"
+        node scripts/stamp-build.mjs
+        zip -r chrome-extension-${VERSION}.zip . -x "*.git*" "docs*" "tests*"
 
     - name: Generate and Push Tag
       if: env.VERSION_CHANGED == 'true'
