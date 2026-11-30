@@ -1,3 +1,6 @@
+# 2.1.3 (Local)
+- Match the local filerenamer application's default filename rules for both export formats
+
 # 2.1.2 (Local)
 - Correct build stamps to yymmdd-hhmm with hours and minutes
 - Add PDF and MD downloads after Copy with matching title_model-reasoning filenames

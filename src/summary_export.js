@@ -1,9 +1,8 @@
+import { sanitizeFilename } from './filename.js';
+
 function safeFilenamePart(value, fallback) {
-  let name = String(value || '').replace(/[<>:"/\\|?*\x00-\x1f\x7f]/g, '-').replace(/\s+/g, ' ').trim();
-  name = Array.from(name).slice(0, 110).join('').replace(/[. ]+$/, '');
-  if (!name) return fallback;
-  if (/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(name)) name = `summary-${name}`;
-  return name;
+  const name = sanitizeFilename(value || fallback);
+  return sanitizeFilename(Array.from(name).slice(0, 110).join(''));
 }
 
 export function exportFilename(summary, format) {
@@ -11,7 +10,7 @@ export function exportFilename(summary, format) {
   const title = safeFilenamePart(summary.title, 'page-summary');
   const model = safeFilenamePart(summary.model, 'unknown');
   const reasoning = safeFilenamePart(summary.reasoning, 'unknown');
-  return `${title}_${model}-${reasoning}.${format}`;
+  return sanitizeFilename(`${title}_${model}-${reasoning}.${format}`);
 }
 
 export function exportMarkdown(summary) {

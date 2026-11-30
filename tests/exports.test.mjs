@@ -20,9 +20,9 @@ test('build timestamp uses Eastern hours and minutes, ignoring seconds', () => {
 });
 
 test('PDF and Markdown share a safe filename with the recorded model-reasoning suffix', () => {
-  assert.equal(exportFilename(summary, 'pdf'), 'Article- models - costs-_gpt-6-sol-max.pdf');
+  assert.equal(exportFilename(summary, 'pdf'), 'Article_-models-_-costs_gpt-6-sol-max.pdf');
   assert.equal(exportFilename(summary, 'md'), exportFilename(summary, 'pdf').replace(/\.pdf$/, '.md'));
-  assert.equal(exportFilename({ ...summary, title: 'CON' }, 'pdf'), 'summary-CON_gpt-6-sol-max.pdf');
+  assert.equal(exportFilename({ ...summary, title: 'CON' }, 'pdf'), '_CON_gpt-6-sol-max.pdf');
   assert.equal(exportFilename({ title: '', model: '', reasoning: '' }, 'md'), 'page-summary_unknown-unknown.md');
   assert.throws(() => exportFilename(summary, 'exe'), /Unsupported/);
 });
