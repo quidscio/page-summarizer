@@ -29,6 +29,8 @@ All five new configurations need another run after the stream repair. The four S
 
 ## Confirmed reader defect
 
+This section records the pre-fix behavior at commit `780d363c5b38ff2c654aac08ee1f37e7b84b9c78`. See the repair follow-up below for version 2.1.4.
+
 In `src/gpt.js`, `GptResponseReader` splits each individual `reader.read()` result into lines and creates `JsonBuffer()` inside that read. A partially received SSE JSON line is discarded when the function returns. The continuation on the next read does not start with `data: `, so it is ignored. Missing content can therefore be a whole delta, including part of a name, a verb, punctuation, or Markdown delimiters.
 
 The current reader also constructs a new `TextDecoder` for every read. Split multibyte characters are a separate risk identified by inspection; they were not needed for the ASCII reproductions below.
@@ -93,6 +95,16 @@ for (const parts of [
 3. Compare names, sentence completeness, source links, and factual fidelity again. Only then decide whether any model or reasoning setting needs changing.
 
 The reader and model settings remain unchanged in this analysis. Generated article links also require review: several exports use a path that could not be fetched, while others have additional missing substrings. The verified author page is linked above.
+
+## Repair follow-up: version 2.1.4
+
+Implemented November 30, 2026. `GptResponseReader` now keeps partial lines and event data across reads and uses one incremental UTF-8 decoder per connection. It processes complete events, including LF, CRLF, CR, multiline data, comments, and optional field spaces. Framing follows the [WHATWG SSE specification](https://html.spec.whatwg.org/multipage/server-sent-events.html#event-stream-interpretation); incremental decoding uses the [TextDecoder stream option](https://developer.mozilla.org/en-US/docs/Web/API/TextDecoder/decode).
+
+Role, finish, and usage-only events do not add text. A complete `[DONE]` event ends generation. Malformed JSON, invalid or truncated UTF-8, API errors, and EOF before `[DONE]` produce `GPT_ERROR` without `GPT_DONE`, keeping partial summaries from being treated as completed exports. The reader cancels and releases its stream when it finishes, fails, or exits after detecting a port disconnect.
+
+Validation: all 38 Node tests passed on Node v22.14.0 with `node --experimental-default-type=module --test`. The 10 added tests in `tests/streaming.test.mjs` exercise the actual `fetchAndStream` entry point with synthetic responses. The name and UTF-8 regression tests failed against the old reader and passed after the fix. Coverage includes every two-chunk byte split in representative names, sentences, accents, punctuation, CJK, emoji, and combining marks, plus one-byte reads. Other cases cover SSE framing, non-content events, errors, premature EOF, incremental delivery, and reader cleanup.
+
+The reproduction above remains as historical evidence and now returns identical, complete text for aligned and split reads. No live API calls or browser smoke tests were performed for this repair. The original six exports remain unchanged; reload the extension and regenerate all six configurations before comparing model quality again.
 
 ## Input fingerprints
 

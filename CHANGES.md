@@ -1,3 +1,8 @@
+# 2.1.4 (Local)
+- Preserve split SSE events and multibyte UTF-8 characters while streaming
+- Report malformed or interrupted streams as errors instead of completed summaries
+- Add regression coverage for byte boundaries, event framing, and stream failures
+
 # 2.1.3 (Local)
 - Match the local filerenamer application's default filename rules for both export formats
 

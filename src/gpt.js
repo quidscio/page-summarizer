@@ -4,117 +4,66 @@ import { getReasoningEffort } from './models.js';
 export { wantModel, isReasoningModel } from './models.js';
 
 const ENDPOINT = 'https://api.openai.com/v1/chat/completions';
-const DATA_MARKER = 'data: ';
-const DONE_MARKER = `${DATA_MARKER}[DONE]`;
-const PORT_CLOSED = 'Error: Attempting to use a disconnected port object';
 const ERR_API_KEY = 'Error: API key is not set';
 
-/*------------------------------------------------------------------------------
- * Builds up a buffer of JSON data and returns the parsed JSON object once
- * enough data has been received to represent a complete JSON string. If the
- * buffer is incomplete, returns null until enough data has been received to
- * return a complete JSON object.
- *----------------------------------------------------------------------------*/
-function JsonBuffer() {
-  let buffer = '';
-
-  return function (data) {
-    buffer += data;
-
-    let result = null;
-
-    try {
-      result = JSON.parse(buffer);
-      buffer = '';
-    } catch (error) {
-      // do nothing
-    }
-
-    return result;
-  };
-}
-
-/*------------------------------------------------------------------------------
- * Parses the response from the openai chat completions endpoint and acts as an
- * iterator over the response. Because the response is streamed, the generator
- * builds up the aggregated response, returning the complete buffer on each
- * invocation until complete.
- *
- * For example:
- *   {data: "Hello", error: null}
- *   {data: "Hello, how are", error: null}
- *   {data: "Hello, how are you?", error: null}
- *
- * If an error occurs, the error is returned in the error field and the
- * generation is stopped. After that, it will always return the same structure.
- *----------------------------------------------------------------------------*/
-function GptResponseReader(response) {
+// Decode one connection incrementally and dispatch only complete SSE events.
+// Network reads may split anywhere, including inside a UTF-8 character or CRLF.
+async function* GptResponseReader(response) {
   const reader = response.body.getReader();
+  const decoder = new TextDecoder('utf-8', { fatal: true });
+  let pending = '';
+  let fields = [];
+  let summary = '';
 
-  let buffer = '';
-  let error = null;
-  let done = false;
-
-  return async function () {
-    if (done) {
-      return null;
-    }
-
-    const { value: chunk, done: readerDone } = await reader.read();
-
-    if (readerDone) {
-      debug('FINISH');
-      done = true;
-      return { data: buffer, error: error };
-    }
-
-    const string = new TextDecoder().decode(chunk);
-    debug('RECV:', string);
-
-    // Some errors are returned as the initial message, but they can be
-    // multi-line, so we have to attempt to parse them here to see if they are
-    // an error. If the chunk cannot be parsed as JSON, then it is a normal
-    // message chunk.
-    try {
-      const data = JSON.parse(string);
-
-      if (data.error) {
-        error = data.error.message;
-        return { data: buffer, error: error };
-      }
-    } catch (error) {
-      // do nothing
-    }
-
-    const lines = string.split('\n').filter((line) => line !== '');
-    const json_buffer = JsonBuffer();
-
-    debug('LINES:', lines);
-
-    for (const line of lines) {
-      if (line === DONE_MARKER) {
-        done = true;
-        return { data: buffer, error: error };
-      }
-
-      if (line.startsWith('data: ')) {
-        const data = json_buffer(line.substring(6));
-
-        if (data !== null) {
-          if (data.error) {
-            error = data.error.message;
-            return { data: buffer, error: error };
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      pending += done ? decoder.decode() : decoder.decode(value, { stream: true });
+      let consumed = 0;
+      const endings = /\r\n|\r|\n/g;
+      let match;
+      while ((match = endings.exec(pending)) !== null) {
+        // A CR at the end of a read may be the first half of CRLF.
+        if (!done && match[0] === '\r' && endings.lastIndex === pending.length) break;
+        const line = pending.slice(consumed, match.index);
+        consumed = endings.lastIndex;
+        if (line === '') {
+          if (!fields.length) continue;
+          const payload = fields.join('\n');
+          fields = [];
+          if (payload === '[DONE]') return;
+          let data;
+          try {
+            data = JSON.parse(payload);
+          } catch {
+            throw new Error('Invalid JSON in completion stream');
           }
-
-          if (data.choices[0].delta.content) {
-            buffer += data.choices[0].delta.content;
+          if (data?.error) throw new Error(data.error.message || 'Completion stream failed');
+          const content = data?.choices?.[0]?.delta?.content;
+          // Role, finish, and usage-only events have no text delta.
+          if (typeof content === 'string' && content.length > 0) {
+            summary += content;
+            yield summary;
           }
+        } else {
+          const colon = line.indexOf(':');
+          const field = colon === -1 ? line : line.slice(0, colon);
+          let value = colon === -1 ? '' : line.slice(colon + 1);
+          if (value.startsWith(' ')) value = value.slice(1);
+          if (field === 'data') fields.push(value);
         }
       }
+      pending = pending.slice(consumed);
+      if (done) throw new Error('Completion stream ended before [DONE]; please retry');
     }
-
-    return { data: buffer, error: error };
-  };
+  } finally {
+    try {
+      await reader.cancel();
+    } catch {
+      // The original read/parse error is more useful than a cleanup failure.
+    }
+    reader.releaseLock();
+  }
 }
 
 async function fetchCompletions(apiKey, payload) {
@@ -181,36 +130,21 @@ export async function fetchAndStream(port, messages, options = {}) {
     debug('PAYLOAD', payload);
 
     const response = await fetchCompletions(config.apiKey, payload);
-    const reader = GptResponseReader(response);
-    let lastMessage = null;
-
-    while (connected) {
-      const message = await reader();
-
-      if (!connected) {
-        debug('DISCONNECTED');
-        break;
+    if (!response.ok || response.headers.get('content-type')?.includes('application/json')) {
+      let detail;
+      try {
+        detail = (await response.json())?.error?.message;
+      } catch {
+        // Non-JSON HTTP failures still need an actionable status message.
       }
+      throw new Error(detail || `Completion request failed (HTTP ${response.status})`);
+    }
+    let lastMessage = '';
 
-      if (message === null) {
-        break;
-      }
-
-      debug('MSG:', message);
-
-      const { data: data, error: error } = message;
-
-      if (connected) {
-        if (error !== null) {
-          gptError(port, error);
-        } else if (data !== null) {
-          gptMessage(port, data);
-          lastMessage = data;
-        }
-      } else {
-        debug('DISCONNECTED');
-        break;
-      }
+    for await (const data of GptResponseReader(response)) {
+      if (!connected) break;
+      gptMessage(port, data);
+      lastMessage = data;
     }
 
     if (connected) {
