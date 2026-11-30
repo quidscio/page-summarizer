@@ -1,0 +1,22 @@
+[
+  {
+    "original": "C:\\Users\\rmhin\\Downloads\\Stop-hitting-yourself.-Sadism-dressed-up-as-the-worship-of\u2026-_-by-Cory-Doctorow-_-Nov-2026-_-Medium_gpt-6-luna-medium.md",
+    "copy": "inputs/gpt-6-luna-medium.md",
+    "sha256": "fe64a9f96068cbfc03c785926432b8c570576e6d387719c1ecf55d9e0df8fae9"
+  },
+  {
+    "original": "C:\\Users\\rmhin\\Downloads\\Stop-hitting-yourself.-Sadism-dressed-up-as-the-worship-of\u2026-_-by-Cory-Doctorow-_-Nov-2026-_-Medium_gpt-6.1-terra-medium.md",
+    "copy": "inputs/gpt-6.1-terra-medium.md",
+    "sha256": "8440a051a86f66cca0218d0f0f600426bf82d9c4ea163dd070b87ca26f3aa946"
+  },
+  {
+    "original": "C:\\Users\\rmhin\\Downloads\\Stop-hitting-yourself.-Sadism-dressed-up-as-the-worship-of\u2026-_-by-Cory-Doctorow-_-Nov-2026-_-Medium_gpt-6.1-terra-high.md",
+    "copy": "inputs/gpt-6.1-terra-high.md",
+    "sha256": "cdc4b7f8309a61c8b713a96d413f18fc70b1755fa9bb9cb941564d96aada266d"
+  },
+  {
+    "original": "C:\\Users\\rmhin\\Downloads\\Stop-hitting-yourself.-Sadism-dressed-up-as-the-worship-of\u2026-_-by-Cory-Doctorow-_-Nov-2026-_-Medium_gpt-6.2-sol-medium.md",
+    "copy": "inputs/gpt-6.2-sol-medium.md",
+    "sha256": "ac3661470eb2b988808565c3901463cef2925fc65371c284c836bca0b1a1f3b8"
+  }
+]

@@ -8,6 +8,10 @@ This repository is a local fork of [sysread/page-summarizer](https://github.com/
 
 Baseline comparison checked November 30, 2026 after fetching both repositories, before committing the local model and build-timestamp update: local `main` and `origin/main` both pointed to `0d7b25d1a896f1ca5089cd833e621629a85e89d1`. Each was 10 commits ahead of and 17 commits behind upstream `main` at `4509d31c79d48d3bc7e8f92f2ff635980cb4e27f`. No upstream changes were merged for this update.
 
+## Summary model evaluation
+
+The [consolidated nine-run comparison](docs/summary-comparison-2026-11-30-expanded/README.md) covers topic coverage, omissions, instruction adherence, text quality, length, timing, estimated cost, and recommendations against GPT-5.2. It includes the four additional reasoning runs and excludes GPT-6 Sol from the current comparison. Historical reports and captured outputs remain preserved.
+
 ## Features
 
 - Summarize the content of any web page
