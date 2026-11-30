@@ -1,2 +1,5 @@
 # Preserve the exact bytes of supplied exports.
 inputs/*.md -text
+inputs/*.pdf -text
+archive/** -text
+implementation/** -text

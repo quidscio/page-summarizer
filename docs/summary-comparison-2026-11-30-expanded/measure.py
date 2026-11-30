@@ -5,7 +5,7 @@ import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-PRIOR = ROOT.parent / "summary-rerun-2026-11-30-ste100"
+PRIOR = ROOT / "archive" / "docs" / "summary-rerun-2026-11-30-ste100"
 CONFIGS = [
     ("gpt-5.2", "none", False, 1.75, 14),
     ("gpt-6-luna", "none", False, 0.10, 0.50),
@@ -40,7 +40,7 @@ def measure():
         base = (6000 * input_rate + visible * output_rate) / 1_000_000
         rows.append({
             "model": model, "reasoning": effort, "new_user_export": new,
-            "file": path.relative_to(ROOT.parent).as_posix(),
+            "file": path.relative_to(ROOT).as_posix(),
             "sha256": hashlib.sha256(raw).hexdigest(),
             "words": words, "characters": len(body),
             "shorter_than_baseline_percent": round((861 - words) / 861 * 100, 1),

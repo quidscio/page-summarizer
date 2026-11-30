@@ -1,0 +1,317 @@
+{
+  "date": "2026-11-30",
+  "policy": "Original files retained. Copies are byte-for-byte; origin paths are provenance, not runtime dependencies.",
+  "records": [
+    {
+      "path": "archive/docs/summary-rerun-2026-11-30-ste100/.gitattributes",
+      "origin": "C:\\q\\arc\\projects\\web-summarizers\\sysread_page-summarizer\\page-summarizer\\docs\\summary-rerun-2026-11-30-ste100\\.gitattributes",
+      "role": "historical evidence; exact copy",
+      "bytes": 149,
+      "sha256": "aefe9a8e133e56eb3e8a5d57b9d9869b63da09b5da708dc44c70e55bab696931"
+    },
+    {
+      "path": "archive/docs/summary-rerun-2026-11-30-ste100/Comparison-Stop-hitting-yourself-STE100-261130-1339.md",
+      "origin": "C:\\q\\arc\\projects\\web-summarizers\\sysread_page-summarizer\\page-summarizer\\docs\\summary-rerun-2026-11-30-ste100\\Comparison-Stop-hitting-yourself-STE100-261130-1339.md",
+      "role": "historical evidence; exact copy",
+      "bytes": 5248,
+      "sha256": "1d5b75f6fcdfbde5e68e96a78b4d6066b5921db3995321b620496192016c9d0b"
+    },
+    {
+      "path": "archive/docs/summary-rerun-2026-11-30-ste100/Evaluation-Topics-Instructions-Length-Cost-2026-11-30.md",
+      "origin": "C:\\q\\arc\\projects\\web-summarizers\\sysread_page-summarizer\\page-summarizer\\docs\\summary-rerun-2026-11-30-ste100\\Evaluation-Topics-Instructions-Length-Cost-2026-11-30.md",
+      "role": "historical evidence; exact copy",
+      "bytes": 11653,
+      "sha256": "31fa45895d5485a214f3ebefe0c87e91fa16557f99929bcf8ce45582e222caa4"
+    },
+    {
+      "path": "archive/docs/summary-rerun-2026-11-30-ste100/gpt-5.2-none.sse",
+      "origin": "C:\\q\\arc\\projects\\web-summarizers\\sysread_page-summarizer\\page-summarizer\\docs\\summary-rerun-2026-11-30-ste100\\gpt-5.2-none.sse",
+      "role": "historical evidence; exact copy",
+      "bytes": 368563,
+      "sha256": "48d0a8120f96243ee82d71ec7882e51309bb7fedeb75caf19887c83047a76291"
+    },
+    {
+      "path": "archive/docs/summary-rerun-2026-11-30-ste100/gpt-6-luna-none.sse",
+      "origin": "C:\\q\\arc\\projects\\web-summarizers\\sysread_page-summarizer\\page-summarizer\\docs\\summary-rerun-2026-11-30-ste100\\gpt-6-luna-none.sse",
+      "role": "historical evidence; exact copy",
+      "bytes": 266173,
+      "sha256": "93f6a960991c5813ad2ce71f8b410533cf3a95a5b3f62091a4ffaae6772ba823"
+    },
+    {
+      "path": "archive/docs/summary-rerun-2026-11-30-ste100/gpt-6-sol-none.sse",
+      "origin": "C:\\q\\arc\\projects\\web-summarizers\\sysread_page-summarizer\\page-summarizer\\docs\\summary-rerun-2026-11-30-ste100\\gpt-6-sol-none.sse",
+      "role": "historical evidence; exact copy",
+      "bytes": 143649,
+      "sha256": "77575dd62188ae96f1729f1109509d721aa69b22a6c0b8a5ad339bff5a955631"
+    },
+    {
+      "path": "archive/docs/summary-rerun-2026-11-30-ste100/gpt-6.1-sol-low.sse",
+      "origin": "C:\\q\\arc\\projects\\web-summarizers\\sysread_page-summarizer\\page-summarizer\\docs\\summary-rerun-2026-11-30-ste100\\gpt-6.1-sol-low.sse",
+      "role": "historical evidence; exact copy",
+      "bytes": 277782,
+      "sha256": "19d614a72dc38be19cd584fe59c63c0da65f38289f77eeecebdb7c7d94366679"
+    },
+    {
+      "path": "archive/docs/summary-rerun-2026-11-30-ste100/gpt-6.1-terra-low.sse",
+      "origin": "C:\\q\\arc\\projects\\web-summarizers\\sysread_page-summarizer\\page-summarizer\\docs\\summary-rerun-2026-11-30-ste100\\gpt-6.1-terra-low.sse",
+      "role": "historical evidence; exact copy",
+      "bytes": 180578,
+      "sha256": "479d7212265eff285607fd6d8c5299c47643fbcf1a33cff75729b8c9f8ef3f2d"
+    },
+    {
+      "path": "archive/docs/summary-rerun-2026-11-30-ste100/gpt-6.2-sol-low.sse",
+      "origin": "C:\\q\\arc\\projects\\web-summarizers\\sysread_page-summarizer\\page-summarizer\\docs\\summary-rerun-2026-11-30-ste100\\gpt-6.2-sol-low.sse",
+      "role": "historical evidence; exact copy",
+      "bytes": 191686,
+      "sha256": "373978ea37e98b8ea8af114c7f08d60e332c74af68e1acf85be5bba56e8fdd51"
+    },
+    {
+      "path": "archive/docs/summary-rerun-2026-11-30-ste100/manifest.json",
+      "origin": "C:\\q\\arc\\projects\\web-summarizers\\sysread_page-summarizer\\page-summarizer\\docs\\summary-rerun-2026-11-30-ste100\\manifest.json",
+      "role": "historical evidence; exact copy",
+      "bytes": 142207,
+      "sha256": "1568303d605b25b277283c85b0e93f377437fed9b135097e47f6456c6ff8ecf3"
+    },
+    {
+      "path": "archive/docs/summary-rerun-2026-11-30-ste100/prompt.txt",
+      "origin": "C:\\q\\arc\\projects\\web-summarizers\\sysread_page-summarizer\\page-summarizer\\docs\\summary-rerun-2026-11-30-ste100\\prompt.txt",
+      "role": "historical evidence; exact copy",
+      "bytes": 723,
+      "sha256": "bc0f2c573fa6f98978d743e3eb644bf1eb9194db352f00c84256671f9eb93202"
+    },
+    {
+      "path": "archive/docs/summary-rerun-2026-11-30-ste100/source-download/source.html",
+      "origin": "C:\\q\\arc\\projects\\web-summarizers\\sysread_page-summarizer\\page-summarizer\\docs\\summary-rerun-2026-11-30-ste100\\source-download\\source.html",
+      "role": "historical evidence; exact copy",
+      "bytes": 98509,
+      "sha256": "f2b486916fe177e93ab6d9ea57e6a5551d8ba08f44b1255573ab9a10047b6f08"
+    },
+    {
+      "path": "archive/docs/summary-rerun-2026-11-30-ste100/source-download/source.txt",
+      "origin": "C:\\q\\arc\\projects\\web-summarizers\\sysread_page-summarizer\\page-summarizer\\docs\\summary-rerun-2026-11-30-ste100\\source-download\\source.txt",
+      "role": "historical evidence; exact copy",
+      "bytes": 20947,
+      "sha256": "dfa6950a03270ec155281defbf1119336de7fb4bf4bf8fc1087ddda7c2505783"
+    },
+    {
+      "path": "archive/docs/summary-rerun-2026-11-30-ste100/source.txt",
+      "origin": "C:\\q\\arc\\projects\\web-summarizers\\sysread_page-summarizer\\page-summarizer\\docs\\summary-rerun-2026-11-30-ste100\\source.txt",
+      "role": "historical evidence; exact copy",
+      "bytes": 20947,
+      "sha256": "dfa6950a03270ec155281defbf1119336de7fb4bf4bf8fc1087ddda7c2505783"
+    },
+    {
+      "path": "archive/docs/summary-rerun-2026-11-30-ste100/Stop-hitting-yourself-rerun-STE100-261130-1339_gpt-5.2-none.md",
+      "origin": "C:\\q\\arc\\projects\\web-summarizers\\sysread_page-summarizer\\page-summarizer\\docs\\summary-rerun-2026-11-30-ste100\\Stop-hitting-yourself-rerun-STE100-261130-1339_gpt-5.2-none.md",
+      "role": "historical evidence; exact copy",
+      "bytes": 6290,
+      "sha256": "217b7f39798d0c5722834e1363453629be65441a0c2decd121054d7af0451e9a"
+    },
+    {
+      "path": "archive/docs/summary-rerun-2026-11-30-ste100/Stop-hitting-yourself-rerun-STE100-261130-1339_gpt-6-luna-none.md",
+      "origin": "C:\\q\\arc\\projects\\web-summarizers\\sysread_page-summarizer\\page-summarizer\\docs\\summary-rerun-2026-11-30-ste100\\Stop-hitting-yourself-rerun-STE100-261130-1339_gpt-6-luna-none.md",
+      "role": "historical evidence; exact copy",
+      "bytes": 4948,
+      "sha256": "3aac4db912e6323820af0802f9843956875b9fe9b8c37c3c4d43473ad8807ca8"
+    },
+    {
+      "path": "archive/docs/summary-rerun-2026-11-30-ste100/Stop-hitting-yourself-rerun-STE100-261130-1339_gpt-6-sol-none.md",
+      "origin": "C:\\q\\arc\\projects\\web-summarizers\\sysread_page-summarizer\\page-summarizer\\docs\\summary-rerun-2026-11-30-ste100\\Stop-hitting-yourself-rerun-STE100-261130-1339_gpt-6-sol-none.md",
+      "role": "historical evidence; exact copy",
+      "bytes": 2651,
+      "sha256": "89c72b5f34a8b871503dd5f6253b7256f07944a44b040ddbdaf335d1610ea825"
+    },
+    {
+      "path": "archive/docs/summary-rerun-2026-11-30-ste100/Stop-hitting-yourself-rerun-STE100-261130-1339_gpt-6.1-sol-low.md",
+      "origin": "C:\\q\\arc\\projects\\web-summarizers\\sysread_page-summarizer\\page-summarizer\\docs\\summary-rerun-2026-11-30-ste100\\Stop-hitting-yourself-rerun-STE100-261130-1339_gpt-6.1-sol-low.md",
+      "role": "historical evidence; exact copy",
+      "bytes": 5418,
+      "sha256": "1d6747f1e7da0f3d9b2a8faeb870de93a9b64b6ad3c534b72184a348960078b8"
+    },
+    {
+      "path": "archive/docs/summary-rerun-2026-11-30-ste100/Stop-hitting-yourself-rerun-STE100-261130-1339_gpt-6.1-terra-low.md",
+      "origin": "C:\\q\\arc\\projects\\web-summarizers\\sysread_page-summarizer\\page-summarizer\\docs\\summary-rerun-2026-11-30-ste100\\Stop-hitting-yourself-rerun-STE100-261130-1339_gpt-6.1-terra-low.md",
+      "role": "historical evidence; exact copy",
+      "bytes": 3484,
+      "sha256": "82cd685d20b51f4ec14829f09f1b5a660eac2c7cb727d56729f1f8458994a870"
+    },
+    {
+      "path": "archive/docs/summary-rerun-2026-11-30-ste100/Stop-hitting-yourself-rerun-STE100-261130-1339_gpt-6.2-sol-low.md",
+      "origin": "C:\\q\\arc\\projects\\web-summarizers\\sysread_page-summarizer\\page-summarizer\\docs\\summary-rerun-2026-11-30-ste100\\Stop-hitting-yourself-rerun-STE100-261130-1339_gpt-6.2-sol-low.md",
+      "role": "historical evidence; exact copy",
+      "bytes": 3614,
+      "sha256": "26bae6030b55275a080764a1c61d4ce207377a2ce22062562dbdbad2d87dc565"
+    },
+    {
+      "path": "archive/docs/summary-rerun-2026-11-30/.gitattributes",
+      "origin": "C:\\q\\arc\\projects\\web-summarizers\\sysread_page-summarizer\\page-summarizer\\docs\\summary-rerun-2026-11-30\\.gitattributes",
+      "role": "historical evidence; exact copy",
+      "bytes": 124,
+      "sha256": "ea2e09d8b0a6e97ce479c6eb485de1510da4e6e2b080368dde5a264c580e298c"
+    },
+    {
+      "path": "archive/docs/summary-rerun-2026-11-30/gpt-5.2-none.sse",
+      "origin": "C:\\q\\arc\\projects\\web-summarizers\\sysread_page-summarizer\\page-summarizer\\docs\\summary-rerun-2026-11-30\\gpt-5.2-none.sse",
+      "role": "historical evidence; exact copy",
+      "bytes": 395043,
+      "sha256": "cccebef0ed2d6e066ab49c477d53ca18d05514647f97b1a3efafd6de52a9d19a"
+    },
+    {
+      "path": "archive/docs/summary-rerun-2026-11-30/manifest.json",
+      "origin": "C:\\q\\arc\\projects\\web-summarizers\\sysread_page-summarizer\\page-summarizer\\docs\\summary-rerun-2026-11-30\\manifest.json",
+      "role": "historical evidence; exact copy",
+      "bytes": 24576,
+      "sha256": "9870966ca0181570b8e2ffb7225b2f15fe7a1856a85736afda01310830af1004"
+    },
+    {
+      "path": "archive/docs/summary-rerun-2026-11-30/README.md",
+      "origin": "C:\\q\\arc\\projects\\web-summarizers\\sysread_page-summarizer\\page-summarizer\\docs\\summary-rerun-2026-11-30\\README.md",
+      "role": "historical evidence; exact copy",
+      "bytes": 684,
+      "sha256": "53eee9a661a2e29c1f234f3d56b625f7ecafadbc30d342fe69321bf1681293b4"
+    },
+    {
+      "path": "archive/docs/summary-rerun-2026-11-30/source.txt",
+      "origin": "C:\\q\\arc\\projects\\web-summarizers\\sysread_page-summarizer\\page-summarizer\\docs\\summary-rerun-2026-11-30\\source.txt",
+      "role": "historical evidence; exact copy",
+      "bytes": 20947,
+      "sha256": "dfa6950a03270ec155281defbf1119336de7fb4bf4bf8fc1087ddda7c2505783"
+    },
+    {
+      "path": "archive/docs/summary-rerun-2026-11-30/Stop-hitting-yourself-rerun-261130-1338_gpt-5.2-none.md",
+      "origin": "C:\\q\\arc\\projects\\web-summarizers\\sysread_page-summarizer\\page-summarizer\\docs\\summary-rerun-2026-11-30\\Stop-hitting-yourself-rerun-261130-1338_gpt-5.2-none.md",
+      "role": "historical evidence; exact copy",
+      "bytes": 6817,
+      "sha256": "e06ef859f2e896ea18d61fe01469cd1c2ad6433e05b8ee7764e122c2449b5ff5"
+    },
+    {
+      "path": "archive/delivered-reports/Comparison-Stop-hitting-yourself-All-Factors-2026-11-30.md",
+      "origin": "C:\\Users\\rmhin\\Downloads\\Comparison-Stop-hitting-yourself-All-Factors-2026-11-30.md",
+      "role": "Downloads report as found; historical copy, not current entry point",
+      "bytes": 27329,
+      "sha256": "99a1e6fc7d5d89b9a67ae86e481018ebc325e7382b707b4f9f48e08d49e47460"
+    },
+    {
+      "path": "inputs/gpt-6-luna-medium.md",
+      "origin": "C:\\Users\\rmhin\\Downloads\\Stop-hitting-yourself.-Sadism-dressed-up-as-the-worship-of\u2026-_-by-Cory-Doctorow-_-Nov-2026-_-Medium_gpt-6-luna-medium.md",
+      "role": "new Markdown export used in current analysis",
+      "bytes": 4661,
+      "sha256": "fe64a9f96068cbfc03c785926432b8c570576e6d387719c1ecf55d9e0df8fae9"
+    },
+    {
+      "path": "inputs/gpt-6-luna-medium.pdf",
+      "origin": "C:\\Users\\rmhin\\Downloads\\Stop-hitting-yourself.-Sadism-dressed-up-as-the-worship-of\u2026-_-by-Cory-Doctorow-_-Nov-2026-_-Medium_gpt-6-luna-medium.pdf",
+      "role": "companion PDF export; preserved, not used for text scoring",
+      "bytes": 39804,
+      "sha256": "ee94194c5875a11efe38f88f832ac83cfb83f6433ec1928ab308b1f496c777c8"
+    },
+    {
+      "path": "inputs/gpt-6.1-terra-medium.md",
+      "origin": "C:\\Users\\rmhin\\Downloads\\Stop-hitting-yourself.-Sadism-dressed-up-as-the-worship-of\u2026-_-by-Cory-Doctorow-_-Nov-2026-_-Medium_gpt-6.1-terra-medium.md",
+      "role": "new Markdown export used in current analysis",
+      "bytes": 3426,
+      "sha256": "8440a051a86f66cca0218d0f0f600426bf82d9c4ea163dd070b87ca26f3aa946"
+    },
+    {
+      "path": "inputs/gpt-6.1-terra-medium.pdf",
+      "origin": "C:\\Users\\rmhin\\Downloads\\Stop-hitting-yourself.-Sadism-dressed-up-as-the-worship-of\u2026-_-by-Cory-Doctorow-_-Nov-2026-_-Medium_gpt-6.1-terra-medium.pdf",
+      "role": "companion PDF export; preserved, not used for text scoring",
+      "bytes": 34482,
+      "sha256": "f243ad6c162caba52aabf1959bbe05c1eeb54b89a17c126d3f8c5565090dcaba"
+    },
+    {
+      "path": "inputs/gpt-6.1-terra-high.md",
+      "origin": "C:\\Users\\rmhin\\Downloads\\Stop-hitting-yourself.-Sadism-dressed-up-as-the-worship-of\u2026-_-by-Cory-Doctorow-_-Nov-2026-_-Medium_gpt-6.1-terra-high.md",
+      "role": "new Markdown export used in current analysis",
+      "bytes": 3551,
+      "sha256": "cdc4b7f8309a61c8b713a96d413f18fc70b1755fa9bb9cb941564d96aada266d"
+    },
+    {
+      "path": "inputs/gpt-6.1-terra-high.pdf",
+      "origin": "C:\\Users\\rmhin\\Downloads\\Stop-hitting-yourself.-Sadism-dressed-up-as-the-worship-of\u2026-_-by-Cory-Doctorow-_-Nov-2026-_-Medium_gpt-6.1-terra-high.pdf",
+      "role": "companion PDF export; preserved, not used for text scoring",
+      "bytes": 34805,
+      "sha256": "37ce5bfa0dd5a8920b1520033c41d689640a37e0dce9ade5d625133b17936193"
+    },
+    {
+      "path": "inputs/gpt-6.2-sol-medium.md",
+      "origin": "C:\\Users\\rmhin\\Downloads\\Stop-hitting-yourself.-Sadism-dressed-up-as-the-worship-of\u2026-_-by-Cory-Doctorow-_-Nov-2026-_-Medium_gpt-6.2-sol-medium.md",
+      "role": "new Markdown export used in current analysis",
+      "bytes": 3865,
+      "sha256": "ac3661470eb2b988808565c3901463cef2925fc65371c284c836bca0b1a1f3b8"
+    },
+    {
+      "path": "inputs/gpt-6.2-sol-medium.pdf",
+      "origin": "C:\\Users\\rmhin\\Downloads\\Stop-hitting-yourself.-Sadism-dressed-up-as-the-worship-of\u2026-_-by-Cory-Doctorow-_-Nov-2026-_-Medium_gpt-6.2-sol-medium.pdf",
+      "role": "companion PDF export; preserved, not used for text scoring",
+      "bytes": 36679,
+      "sha256": "3fb723f487514078ab9a9a9fb0027623be6d2664fba90785b15df9b1ed8a3e64"
+    },
+    {
+      "path": "implementation/rerun-harness-7c42077.zip",
+      "origin": "git:7c42077a19e6728ed33d52cde72a2efb6dc78733",
+      "role": "source, tests, and harness snapshot; no credentials",
+      "bytes": 55190,
+      "sha256": "8b712c3e64b3d00e5c017f1d5e41e6fb89888b0f3e0479c2f848f2f6ad6d4055"
+    },
+    {
+      "path": "implementation/stream-reader-fix.patch",
+      "origin": "git:780d363..704339b",
+      "role": "reader fix and regression tests",
+      "bytes": 15787,
+      "sha256": "6dc2d92d963a1de3c00031e94cc0fc1dea00d7c535cc6a856681e77a5bd1cf6d"
+    },
+    {
+      "path": "archive/references/gpt-5.2.md",
+      "origin": "https://developers.openai.com/api/docs/models/gpt-5.2.md",
+      "final_url": "https://developers.openai.com/api/docs/models/gpt-5.2.md",
+      "captured_at_utc": "2026-11-30T19:54:12.091943+00:00",
+      "content_type": "text/markdown; charset=utf-8",
+      "role": "official documentation snapshot captured during consolidation; source for cost assumptions, not usage evidence",
+      "bytes": 3547,
+      "sha256": "f07c463ebc1108f8e71b4d53ffa5341c96556d270479d52df683daa559e5c516"
+    },
+    {
+      "path": "archive/references/gpt-6-luna.md",
+      "origin": "https://developers.openai.com/api/docs/models/gpt-6-luna.md",
+      "final_url": "https://developers.openai.com/api/docs/models/gpt-6-luna.md",
+      "captured_at_utc": "2026-11-30T19:54:12.294648+00:00",
+      "content_type": "text/markdown; charset=utf-8",
+      "role": "official documentation snapshot captured during consolidation; source for cost assumptions, not usage evidence",
+      "bytes": 4520,
+      "sha256": "dacc9870e67c0d68e4272f8394d4296ffe7cf70f18d3f4675ee6bd4c666966b7"
+    },
+    {
+      "path": "archive/references/gpt-6.1-terra.md",
+      "origin": "https://developers.openai.com/api/docs/models/gpt-6.1-terra.md",
+      "final_url": "https://developers.openai.com/api/docs/models/gpt-6.1-terra.md",
+      "captured_at_utc": "2026-11-30T19:54:12.374767+00:00",
+      "content_type": "text/markdown; charset=utf-8",
+      "role": "official documentation snapshot captured during consolidation; source for cost assumptions, not usage evidence",
+      "bytes": 4588,
+      "sha256": "b7db94c4ba947e82ef8cf72df3e4fec7212f085bce310557085f048b7314bce6"
+    },
+    {
+      "path": "archive/references/pricing.md",
+      "origin": "https://developers.openai.com/api/docs/pricing.md",
+      "final_url": "https://developers.openai.com/api/docs/pricing.md",
+      "captured_at_utc": "2026-11-30T19:54:12.467281+00:00",
+      "content_type": "text/markdown; charset=utf-8",
+      "role": "official documentation snapshot captured during consolidation; source for cost assumptions, not usage evidence",
+      "bytes": 26148,
+      "sha256": "6ebbb366b72d25dbe6e77bd24ad09e5063f4872589b81b5a77b1b172d68da8d7"
+    },
+    {
+      "path": "archive/references/reasoning.md",
+      "origin": "https://developers.openai.com/api/docs/guides/reasoning.md",
+      "final_url": "https://developers.openai.com/api/docs/guides/reasoning.md",
+      "captured_at_utc": "2026-11-30T19:54:12.558672+00:00",
+      "content_type": "text/markdown; charset=utf-8",
+      "role": "official documentation snapshot captured during consolidation; source for cost assumptions, not usage evidence",
+      "bytes": 75689,
+      "sha256": "f0c480788b035a289f34aef88a58cb48abead8abd82194ae8f68b110d5971bfa"
+    }
+  ],
+  "implementation_note": "The gpt.js blob in rerun-harness-7c42077.zip equals the repaired reader at 704339b.",
+  "scope": "Post-fix inputs and runs only, per user clarification. Pre-fix inputs and source snapshot are intentionally excluded; no missing-input action remains."
+}

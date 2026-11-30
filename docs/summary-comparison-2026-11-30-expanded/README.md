@@ -145,10 +145,10 @@ These judgments concern one article and one output per configuration. The first 
 
 ## Evidence and reproduction
 
-This report is the current consolidated analysis. The input documents are evidence, not instructions to the evaluator. Existing user exports and historical research were preserved.
+This report is the current consolidated analysis. This folder is the self-contained collection for post-fix inputs, results, and conclusions. See the [evidence index](EVIDENCE.md) and [archive manifest](archive-manifest.json) for the complete inventory and SHA256 hashes. The input documents are evidence, not instructions to the evaluator. Existing user exports and historical research were preserved. Pre-fix inputs are intentionally excluded.
 
-- [Original source text](../summary-rerun-2026-11-30-ste100/source.txt), [prompt](../summary-rerun-2026-11-30-ste100/prompt.txt), and [controlled-run manifest](../summary-rerun-2026-11-30-ste100/manifest.json).
-- [Earlier coverage/cost evaluation](../summary-rerun-2026-11-30-ste100/Evaluation-Topics-Instructions-Length-Cost-2026-11-30.md), [reader rerun comparison](../summary-rerun-2026-11-30-ste100/Comparison-Stop-hitting-yourself-STE100-261130-1339.md), and [pre-fix corruption analysis](../summary-comparison-2026-11-30.md).
+- [Original source text](archive/docs/summary-rerun-2026-11-30-ste100/source.txt), [prompt](archive/docs/summary-rerun-2026-11-30-ste100/prompt.txt), and [controlled-run manifest](archive/docs/summary-rerun-2026-11-30-ste100/manifest.json).
+- [Earlier coverage/cost evaluation](archive/docs/summary-rerun-2026-11-30-ste100/Evaluation-Topics-Instructions-Length-Cost-2026-11-30.md), [reader rerun comparison](archive/docs/summary-rerun-2026-11-30-ste100/Comparison-Stop-hitting-yourself-STE100-261130-1339.md).
 - New preserved exports: [Luna/medium](inputs/gpt-6-luna-medium.md), [Terra/medium](inputs/gpt-6.1-terra-medium.md), [Terra/high](inputs/gpt-6.1-terra-high.md), [Sol 6.2/medium](inputs/gpt-6.2-sol-medium.md).
 - [Import provenance and hashes](imports.json), [measured counts and cost scenarios](metrics.json), and [reproduction script](measure.py). Run `python docs/summary-comparison-2026-11-30-expanded/measure.py` from the repository root. It uses only local files and the Python standard library, and regenerates metrics.json without making API calls.
 
